@@ -1,0 +1,28 @@
+{
+  "name": "torre-del-tiempo",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "test": "node --test",
+    "desktop": "npm run build && electron .",
+    "installer": "npm run build && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.5.3",
+    "vite": "7.3.1"
+  },
+  "build": {
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    }
+  }
+}

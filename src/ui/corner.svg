@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+ <defs>
+  <g id="tip" fill="#111728" stroke="#f4cb82" stroke-width="2">
+   <path d="M1 1h78L39 6Q8 8 6 39L1 79Z"/>
+   <path d="M4 4l12 4 6 14-14-6Z"/>
+   <path fill="#f3cb7c" d="M9 9l5 2 2 5-5-2Z"/>
+  </g>
+ </defs>
+ <use href="#tip"/>
+ <use href="#tip" transform="translate(1280 0) scale(-1 1)"/>
+ <use href="#tip" transform="translate(0 720) scale(1 -1)"/>
+ <use href="#tip" transform="translate(1280 720) scale(-1 -1)"/>
+</svg>

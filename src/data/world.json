@@ -1,0 +1,16 @@
+{
+  "health": { "max": 5, "trap": 1, "penaltySeconds": 60 },
+  "currency": "rupias",
+  "bank": { "persistent": true },
+  "shops": [
+    {
+      "npc": "Iria",
+      "stock": [
+        { "type": "consumible", "name": "Poción", "heal": 2, "price": 5 },
+        { "type": "especial", "name": "Reloj", "rate": 0.5, "price": 40 },
+        { "name": "Arena", "seconds": 120, "price": 20 },
+        { "name": "Pista", "price": 3 }
+      ]
+    }
+  ]
+}

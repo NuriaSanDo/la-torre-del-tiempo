@@ -1,0 +1,42 @@
+{
+  "hoz": {
+    "id": "hoz",
+    "name": "Hoz oxidada",
+    "icon": "☾",
+    "type": "herramienta",
+    "description": "Corta las lianas",
+    "target": "Lianas",
+    "permanent": false,
+    "used": false
+  },
+  "rueda": {
+    "id": "rueda",
+    "name": "Rueda de cobre",
+    "icon": "⚙",
+    "type": "puzle",
+    "description": "Completa las poleas",
+    "target": "Poleas",
+    "permanent": false,
+    "used": false
+  },
+  "mask": {
+    "id": "mask",
+    "name": "Máscara del Bosque",
+    "icon": "❧",
+    "type": "máscara",
+    "description": "Revela huellas de vida ocultas",
+    "target": "futuro",
+    "permanent": true,
+    "used": false
+  },
+  "key": {
+    "id": "key",
+    "name": "Llave del Bosque",
+    "icon": "⚿",
+    "type": "llave",
+    "description": "Una de seis",
+    "target": "Torre del Reloj",
+    "permanent": true,
+    "used": false
+  }
+}
