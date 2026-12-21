@@ -8,7 +8,7 @@ import dialogue from "./data/dialogues.json" with { type: "json" };
 import { art } from "./ui/art.js";
 
 import { input } from "./core/input.js";
-import { play } from "./core/audio.js";
+import { lockGears, play } from "./core/audio.js";
 import { travel, inspection, previous } from "./core/navigation.js";
 import { fresh, reset } from "./core/state.js";
 import { skyClock, updateSkyClock } from "./ui/sky-clock.js";
@@ -170,10 +170,39 @@ function back() {
   if (!zoom.back()) travel(s, previous[s.cycle.room]);
   draw("depart");
 }
+async function awakenGuardians(svg) {
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  main.inert = true;
+  main.querySelector(".notice").hidden = true;
+  svg.classList.add("awakening");
+  await wait(250);
+  for (const eyes of svg.querySelectorAll(".eyes")) {
+    if (!svg.isConnected) return;
+    eyes.classList.add("lit");
+    await wait(300);
+  }
+  if (!svg.isConnected) return;
+  lockGears();
+  await wait(800);
+  if (!svg.isConnected) return;
+  svg.classList.add("illuminated");
+  songs.Bosque.forEach((v, i) => play(v, i * 0.45));
+  await wait(1100);
+  if (!svg.isConnected) return;
+  svg.classList.add("opening");
+  await wait(1500);
+  if (!svg.isConnected || expired()) return;
+  interact(s, "Altar");
+  draw();
+  message(
+    "Canción del Bosque　" + melody("Bosque") + "　·　Guardada en el diario",
+  );
+}
 function explore(name) {
   if (expired()) return;
   const c = s.cycle,
     room = c.room;
+  if (room === 3 && c.song && name.startsWith("Guardián ")) return;
   if (["Tronco", "Cofre"].includes(name)) {
     zoom.enter(name);
     draw("arrive");
@@ -200,6 +229,7 @@ function explore(name) {
     const degrees = parseFloat(needle.style.rotate);
     needle.style.rotate = `${degrees + 90}deg`;
     persist();
+    if (c.aligned) return awakenGuardians(needle.ownerSVGElement);
     message(response);
     return;
   }
@@ -219,6 +249,7 @@ function explore(name) {
   } else if (response) message(response);
 }
 function draw(animation = "") {
+  main.inert = false;
   const c = s.cycle;
   main.innerHTML =
     art(s, zoom.current) +
@@ -267,6 +298,7 @@ function draw(animation = "") {
   );
   diary.insertAdjacentHTML("afterbegin", glyph("book"));
   persist();
+  if (c.room === 3 && c.aligned && !c.song) awakenGuardians(svg);
 }
 document.addEventListener("keydown", (e) => {
   if (!active || modal.open) return;

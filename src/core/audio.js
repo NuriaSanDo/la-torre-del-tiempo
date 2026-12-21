@@ -1,5 +1,37 @@
 ﻿let context;
 export const volumes = { music: 70, effects: 60 };
+export function lockGears() {
+  context ??= new AudioContext();
+  context.resume();
+  const buffer = context.createBuffer(
+    1,
+    context.sampleRate * 0.8,
+    context.sampleRate,
+  );
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) {
+    const t = i / context.sampleRate;
+    // Los dientes se frenan antes del golpe del pestillo.
+    const phase = (22 * t - 8 * t * t) % 1;
+    const level =
+      t < 0.66
+        ? 0.08 + 0.5 * Math.exp(-6 * phase)
+        : t < 0.69
+          ? 0
+          : Math.exp(-40 * (t - 0.69));
+    samples[i] = (Math.random() * 2 - 1) * level;
+  }
+  const source = context.createBufferSource();
+  source.buffer = buffer;
+  const filter = context.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = 1800;
+  const gain = context.createGain();
+  gain.gain.value = volumes.effects / 100;
+  source.connect(filter).connect(gain).connect(context.destination);
+  source.start();
+  play(0, 0.69, true);
+}
 export function play(i, delay = 0, effect = false) {
   context ??= new AudioContext();
   context.resume();

@@ -104,7 +104,13 @@ try {
       }
       for (const [i, n] of bearings(v).entries())
         for (let j = 0; j < n; j++) await click("Guardián " + (i + 1));
-      await click("Altar", "Arco", "Piano");
+      await page.clock.runFor(2400);
+      assert.equal(await page.locator(".eyes.lit").count(), 3);
+      assert.equal(await page.locator(".illuminated").count(), 1);
+      assert.ok(!(await state()).cycle.song);
+      await page.clock.runFor(2400);
+      assert.equal((await state()).cycle.song, true);
+      await click("Arco", "Piano");
       for (const k of "25314") await page.keyboard.press(k);
       const rescue = await page.locator("dialog p").textContent();
       assert.match(rescue, /Me llamo Elio/);

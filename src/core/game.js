@@ -103,8 +103,9 @@ export function interact(s, name, item) {
     if (name === "Compartimento") return c.notes.Contrapeso;
   }
   if (c.room === 3) {
-    if (name.startsWith("Guardián") && !c.song) {
+    if (name.startsWith("Guardián") && !c.song && !c.aligned) {
       c.faces[i] = (c.faces[i] + 1) % 4;
+      c.aligned = matches(c.faces, bearings(v));
       return p.plants[i] + " · " + p.directions[c.faces[i]];
     }
     if (name === "Altar") {
