@@ -2,11 +2,11 @@ import { group, ring, repeat, hit, mark } from "./svg.js";
 
 import { doorBlock } from "../core/navigation.js";
 import { carving, hiddenPieces, treeView } from "./tree.js";
-import sickleImage from "./bosque/hoz.png";
-import clearing from "./bosque/claro.png";
-import vines from "./bosque/lianas.png";
-import closedChest from "./bosque/cerrado.png";
-import openChest from "./bosque/abierto.png";
+import sickleImage from "./bosque/hoz.webp";
+import clearing from "./bosque/claro.webp";
+import vines from "./bosque/lianas.webp";
+import closedChest from "./bosque/cerrado.webp";
+import openChest from "./bosque/abierto.webp";
 
 function chest(c, zoom) {
   const size = c.chest ? 650 : 700;
@@ -73,8 +73,8 @@ function clearingScene(c) {
   );
 }
 export const sickle = `<image href="${sickleImage}" x="-100" y="-100" width="200" height="200"/>`;
-import crossroads from "./bosque/sendero.png";
-import gate from "./bosque/puerta.png";
+import crossroads from "./bosque/sendero.webp";
+import gate from "./bosque/puerta.webp";
 
 // Coordenadas de la ilustración original antes de escalarla al escenario.
 function shrineEntrance() {

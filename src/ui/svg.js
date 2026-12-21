@@ -22,7 +22,7 @@ export function bind(svg, act, tips) {
 export const ring = (x, y, r, fill = "#142236", stroke = "#c59c61") =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="5"/>`;
 
-import closedDoor from "./bosque/puerta.png";
+import closedDoor from "./bosque/puerta.webp";
 export const door = (x, y, k = 1, open = false) =>
   group(
     x,

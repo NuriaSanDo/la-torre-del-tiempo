@@ -17,7 +17,7 @@ main::after {
     inset 0 0 0 3px #100f17,
     inset 0 0 0 4px #f4cd8a99,
     inset 0 0 4cqw #030715;
-  background: url("./corner.svg") center / 100% 100% no-repeat;
+  background: var(--corner-image) center / 100% 100% no-repeat;
 }
 button:not(.ivory),
 dialog {
@@ -349,7 +349,7 @@ article {
   width: 68%;
   min-height: 11cqw;
   padding: 3.2cqw 9.5cqw 2.9cqw;
-  background: url("./aviso.png") center / 100% 100% no-repeat;
+  background: var(--notice-image) center / 100% 100% no-repeat;
   filter: drop-shadow(0 0.3em 0.4em #010514aa);
   color: #ffebc5;
   font-size: calc(1.48cqw * var(--size));

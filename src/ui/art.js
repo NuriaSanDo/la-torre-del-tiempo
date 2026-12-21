@@ -1,13 +1,13 @@
-import tower from "./torre.png";
+import tower from "./torre.webp";
 import { group, ring, repeat, hit, mark } from "./svg.js";
 import { grove, detail } from "./grove.js";
 import { rooms } from "./rooms.js";
-import forest from "./puertas/bosque.png";
-import mountain from "./puertas/montana.png";
-import water from "./puertas/agua.png";
-import fortress from "./puertas/fortaleza.png";
-import music from "./puertas/musica.png";
-import time from "./puertas/tiempo.png";
+import forest from "./puertas/bosque.webp";
+import mountain from "./puertas/montana.webp";
+import water from "./puertas/agua.webp";
+import fortress from "./puertas/fortaleza.webp";
+import music from "./puertas/musica.webp";
+import time from "./puertas/tiempo.webp";
 
 // El recorte lateral excluye restos de las puertas vecinas en los PNG.
 const gates = [
@@ -23,7 +23,7 @@ export function towerBackdrop() {
   return `<svg viewBox="0 0 1280 720" aria-hidden="true"><image href="${tower}" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }
 
-function plaza(keys) {
+export function plaza(keys) {
   const portals = gates
     .map(([name, src, x, y, left, width, height]) => {
       const size = Math.min(130 / width, 210 / height);

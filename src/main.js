@@ -5,14 +5,15 @@ import scenes from "./data/scenes.json" with { type: "json" };
 import songs from "./data/songs.json" with { type: "json" };
 
 import dialogue from "./data/dialogues.json" with { type: "json" };
-import { art } from "./ui/art.js";
+import { art, plaza } from "./ui/art.js";
+import { prepareScene, cachedImages } from "./ui/preload.js";
 
 import { input } from "./core/input.js";
 import { lockGears, play } from "./core/audio.js";
 import { travel, inspection, previous } from "./core/navigation.js";
 import { fresh, reset } from "./core/state.js";
 import { skyClock, updateSkyClock } from "./ui/sky-clock.js";
-import { left } from "./core/clock.js";
+import { left, pause } from "./core/clock.js";
 import { load, save } from "./core/save.js";
 import { carvings, solve } from "./core/puzzles.js";
 import { interact } from "./core/game.js";
@@ -198,7 +199,7 @@ async function awakenGuardians(svg) {
     "Canción del Bosque　" + melody("Bosque") + "　·　Guardada en el diario",
   );
 }
-function explore(name) {
+async function explore(name) {
   if (expired()) return;
   const c = s.cycle,
     room = c.room;
@@ -233,7 +234,7 @@ function explore(name) {
     message(response);
     return;
   }
-  draw(c.room !== room ? "arrive" : rejected ? "shake" : "");
+  await draw(c.room !== room ? "arrive" : rejected ? "shake" : "");
   const target = Array.from(main.querySelectorAll(".hit")).find(
     (el) => el.dataset.act === name,
   );
@@ -248,11 +249,22 @@ function explore(name) {
     );
   } else if (response) message(response);
 }
-function draw(animation = "") {
-  main.inert = false;
+let loading = false;
+async function draw(animation = "") {
   const c = s.cycle;
+  const scene = art(s, zoom.current);
+  const pending = prepareScene(scene);
+  if (pending) {
+    loading = main.inert = true;
+    if (c.start != null) s.played += Math.max(0, Date.now() - c.start);
+    pause(c);
+    await pending;
+    c.start = Date.now();
+    loading = false;
+  }
+  main.inert = false;
   main.innerHTML =
-    art(s, zoom.current) +
+    cachedImages(scene) +
     `<header>${skyClock}<b>${zoom.current || scenes[c.room]}</b><span><i aria-label="Vida">♥</i> ${c.hp}　${glyph("key")}Llaves ${s.memory.items.filter((i) => i.type === "llave").length}/6</span></header><div class="notice" hidden><output aria-live="polite"></output></div><footer></footer>`;
   updateSkyClock(main, c, s.fast);
   const svg = main.querySelector("svg"),
@@ -301,7 +313,7 @@ function draw(animation = "") {
   if (c.room === 3 && c.aligned && !c.song) awakenGuardians(svg);
 }
 document.addEventListener("keydown", (e) => {
-  if (!active || modal.open) return;
+  if (!active || loading || modal.open) return;
   if (e.key === "Escape" && zoom.current) back();
   if (e.key.toLowerCase() === "h") document.body.classList.add("peek");
 });
@@ -309,8 +321,12 @@ const unpeek = () => document.body.classList.remove("peek");
 window.addEventListener("blur", unpeek);
 document.addEventListener("keyup", unpeek);
 setInterval(() => {
-  if (active && !expired()) updateSkyClock(main, s.cycle, s.fast);
+  if (active && !loading && !expired()) updateSkyClock(main, s.cycle, s.fast);
 }, 200);
 setInterval(persist, 3000);
 window.addEventListener("pagehide", persist);
-menu.render();
+main.inert = true;
+prepareScene(plaza(0)).then(() => {
+  main.inert = false;
+  menu.render();
+});

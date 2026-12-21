@@ -5,6 +5,22 @@
     content="width=device-width, initial-scale=1"
   /><title>La Torre del Tiempo</title>
   <body>
+    <style>
+      #loading:not(:empty) {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #07152d;
+        color: #ffda90;
+        display: grid;
+        place-items: center;
+        font: 5vw Georgia;
+      }
+      #loading:empty {
+        display: none;
+      }
+    </style>
+    <div id="loading">La Torre del Tiempo</div>
     <main></main>
     <dialog></dialog>
     <script type="module" src="./src/main.js"></script>

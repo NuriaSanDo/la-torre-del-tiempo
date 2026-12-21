@@ -2,6 +2,7 @@
 import { volumes } from "../core/audio.js";
 import scenes from "../data/scenes.json" with { type: "json" };
 import { towerBackdrop } from "./art.js";
+import { cachedImages } from "./preload.js";
 const prefKey = "torre.preferences";
 export const prefs = {
   music: 70,
@@ -91,7 +92,7 @@ export function menus({ main, popup, button, start, refresh }) {
   }
   function render() {
     main.innerHTML =
-      towerBackdrop() +
+      cachedImages(towerBackdrop()) +
       "<article><small>✦　 CRÓNICAS DE LA CIUDAD　 ✦</small><h1>La Torre del Tiempo</h1><nav></nav></article>";
     main.querySelector("svg").inert = true;
     const panel = main.querySelector("nav");

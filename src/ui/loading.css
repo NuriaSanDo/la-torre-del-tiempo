@@ -1,0 +1,70 @@
+﻿.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vh, 28px);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #142f54,
+    #07152d 50%,
+    #03091a
+  );
+  color: #f6cb78;
+  font:
+    18px Georgia,
+    serif;
+  text-align: center;
+}
+.loading-screen h1 {
+  font-size: min(8vw, 7vh, 65px);
+  margin: 0 0 1vh;
+}
+.loading-screen svg {
+  width: min(35vw, 32vh, 215px);
+  filter: drop-shadow(0 0 12px #efb65455);
+  stroke-linecap: round;
+}
+.loading-screen .minute,
+.loading-screen .hour {
+  animation: wind 3s linear infinite;
+}
+.loading-screen .hour {
+  animation-duration: 36s;
+  animation-delay: -10s;
+}
+@keyframes wind {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.loading-screen [role="progressbar"] {
+  width: min(68vw, 390px);
+  background: #081528;
+  border: 1px solid #ac8555;
+  padding: 3px;
+  border-radius: 20px;
+}
+.loading-screen [role="progressbar"] div {
+  height: 6px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ae7532, #ffdf94);
+  box-shadow: 0 0 10px #ffcf65aa;
+}
+.loading-screen button {
+  display: block;
+  margin: 12px auto;
+  font: inherit;
+  padding: 0.5em 1em;
+}
+.still .loading-screen path {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen path {
+    animation: none;
+  }
+}

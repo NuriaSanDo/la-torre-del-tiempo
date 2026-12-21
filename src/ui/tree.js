@@ -1,9 +1,9 @@
 ﻿import { group, hit, mark, repeat } from "./svg.js";
 import { carvings, code, landmarks } from "../core/puzzles.js";
-import trunk from "./bosque/tronco.png";
-import moon from "./bosque/luna.png";
-import star from "./bosque/estrella.png";
-import rose from "./bosque/rosa.png";
+import trunk from "./bosque/tronco.webp";
+import moon from "./bosque/luna.webp";
+import star from "./bosque/estrella.webp";
+import rose from "./bosque/rosa.webp";
 
 const artwork = [moon, star, rose];
 const sites = [

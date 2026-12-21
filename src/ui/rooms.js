@@ -3,9 +3,9 @@ import p from "../data/puzzles.json" with { type: "json" };
 import { doorBlock } from "../core/navigation.js";
 import { shrine } from "./shrine.js";
 
-import small from "./bosque/rueda1.png";
-import medium from "./bosque/rueda2.png";
-import large from "./bosque/rueda3.png";
+import small from "./bosque/rueda1.webp";
+import medium from "./bosque/rueda2.webp";
+import large from "./bosque/rueda3.webp";
 const wheels = [small, medium, large];
 export function gear(x, y, n, run = false) {
   const size = [121, 145, 165][n];
@@ -15,10 +15,10 @@ export function gear(x, y, n, run = false) {
     `<image class="${run ? "spin" : ""}" href="${wheels[n]}" x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}"/>`,
   );
 }
-import greenhouse from "./bosque/invernadero.png";
-import up from "./bosque/arriba.png";
-import left from "./bosque/izquierda.png";
-import right from "./bosque/derecha.png";
+import greenhouse from "./bosque/invernadero.webp";
+import up from "./bosque/arriba.webp";
+import left from "./bosque/izquierda.webp";
+import right from "./bosque/derecha.webp";
 
 // El indicador apunta en la misma dirección que el haz reflejado.
 function mirror(angle, i) {

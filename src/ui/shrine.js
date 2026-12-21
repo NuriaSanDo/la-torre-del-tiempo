@@ -1,13 +1,13 @@
 ﻿import { group, hit, mark } from "./svg.js";
-import background from "./bosque/santuario.png";
-import statue from "./bosque/guardian.png";
-import dial from "./bosque/brujula.png";
-import needle from "./bosque/flecha.png";
-import rose from "./bosque/rosa-guardian.png";
-import lily from "./bosque/lirio.png";
-import poppy from "./bosque/amapola.png";
-import star from "./bosque/estrella-altar.png";
-import altar from "./bosque/altar.png";
+import background from "./bosque/santuario.webp";
+import statue from "./bosque/guardian.webp";
+import dial from "./bosque/brujula.webp";
+import needle from "./bosque/flecha.webp";
+import rose from "./bosque/rosa-guardian.webp";
+import lily from "./bosque/lirio.webp";
+import poppy from "./bosque/amapola.webp";
+import star from "./bosque/estrella-altar.webp";
+import altar from "./bosque/altar.webp";
 import songs from "../data/songs.json" with { type: "json" };
 
 const flowers = [rose, lily, poppy];
